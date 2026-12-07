@@ -17,6 +17,10 @@ import CookieConsent from './cookies/cookieConsent';
 // Se decide por la ruta en el cliente porque el layout raíz de Next 14
 // no recibe la URL como parámetro.
 
+// Web cerrada mientras se rehace (30-nov-2026): sin cabecera, pie ni aviso de
+// cookies de la web antigua en ninguna ruta. Poner a false para reabrirla.
+const WEB_CERRADA = true;
+
 const RUTAS_SIN_CROMO = ['/interno/finanzas'];
 
 // La landing de Automaker trae su propia cabecera y su propio diseño: sin
@@ -30,6 +34,7 @@ const empiezaPor = (ruta, lista) => lista.some((r) => ruta?.startsWith(r));
 
 export function CabeceraPublica() {
     const ruta = usePathname();
+    if (WEB_CERRADA) return null;
     if (empiezaPor(ruta, RUTAS_SIN_CROMO)) return null;
     if (empiezaPor(ruta, RUTAS_CROMO_PROPIO)) return null;
     return (
@@ -42,6 +47,7 @@ export function CabeceraPublica() {
 
 export function PiePublico() {
     const ruta = usePathname();
+    if (WEB_CERRADA) return null;
     if (empiezaPor(ruta, RUTAS_SIN_CROMO) || empiezaPor(ruta, RUTAS_CROMO_PROPIO)) return null;
     return (
         <>

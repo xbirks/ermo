@@ -53,3 +53,6 @@ datos-bancos/
 db/migraciones/*-datos.sql
 
 .env*
+
+# Temporales y material para revisar (fuera de git)
+/local/

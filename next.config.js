@@ -58,6 +58,11 @@ const nextConfig = {
     // La firma de correo enseña ermo.es/privacidad
     { source: '/privacidad', destination: '/legal/politica-de-privacidad', permanent: true },
 
+    // Web cerrada mientras se rehace (30-nov-2026). Para reabrirla, quitar esta regla.
+    // Todo lo público va a la portada, salvo /api, /interno, /legal, /menu-navidad,
+    // /viaje-2026, /_next, /_vercel y cualquier ruta con punto (archivos estáticos).
+    { source: '/:path((?!api/|api$|interno(?:/|$)|legal(?:/|$)|menu-navidad|viaje-2026|_next|_vercel)(?!.*\\.).+)', destination: '/', permanent: false },
+
     // --- MUNICIPIOS: LOCAL ---
     { source: '/municipios/local/alboraya/:path*', destination: '/diseno-web-manises', permanent: true },
     { source: '/municipios/local/almussafes/:path*', destination: '/diseno-web-manises', permanent: true },

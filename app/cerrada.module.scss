@@ -1,0 +1,100 @@
+$fuente: "aktiv-grotesk", "Inter", system-ui, sans-serif;
+$tinta: #14394B;
+$pizarra: #567888;
+$fondo: #F9F9F9;
+
+.pagina {
+    position: relative;
+    min-height: 100svh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    padding: 48px 24px 32px;
+    background: $fondo;
+    color: $tinta;
+    font-family: $fuente;
+    text-align: center;
+    cursor: auto !important;
+
+    * {
+        cursor: auto !important;
+        text-transform: none !important;
+    }
+}
+
+.logo {
+    display: block;
+    width: 120px;
+    height: auto;
+    margin: 0 !important;
+}
+
+.titular {
+    display: flex;
+    flex-direction: column;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: $fuente !important;
+    font-size: clamp(40px, 4.861vw, 84px) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.04em !important;
+    line-height: 1 !important;
+}
+
+// balance: en móvil corta "Estamos rehaciendo / la web." y no deja una palabra sola.
+.linea1 { color: $tinta !important; text-wrap: balance; }
+.linea2 { color: $pizarra !important; text-wrap: balance; }
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 30px;
+    border: 1px solid $tinta;
+    border-radius: 100px;
+    background: transparent;
+    color: $tinta !important;
+    font-family: $fuente;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-decoration: none !important;
+    cursor: pointer !important;
+
+    &:hover,
+    &:focus-visible {
+        background: $tinta;
+        color: $fondo !important;
+    }
+}
+
+.pie {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin: 0 !important;
+    font-size: 13px;
+    color: $pizarra;
+
+    a {
+        color: $pizarra !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+
+        &:hover { text-decoration: underline !important; }
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina { gap: 36px; }
+    // A 40 px "Estamos rehaciendo" no cabe en 390 px y "Estamos" se quedaba sola.
+    .titular { font-size: 34px !important; }
+    .boton { padding: 13px 24px; font-size: 17px; }
+}

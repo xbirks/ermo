@@ -1,0 +1,6 @@
+// Web cerrada (30-nov-2026). Sin esto, el margen de 8 px del body deja un
+// marco blanco alrededor de la portada.
+body {
+    margin: 0 !important;
+    background: #F9F9F9 !important;
+}
